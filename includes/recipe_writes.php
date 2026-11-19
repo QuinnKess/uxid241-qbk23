@@ -128,3 +128,13 @@ function delete_recipe(mysqli $db, int $recipe_id): bool {
 
   return mysqli_affected_rows($db) === 1;
 }
+
+// Record a recipe's new photo. $photo_path is the path save_recipe_photo()
+// returned ("uploads/..."); it goes through a ? placeholder like any value.
+function update_recipe_photo(mysqli $db, int $recipe_id, string $photo_path): void {
+  mysqli_execute_query(
+    $db,
+    'UPDATE recipes SET main_image = ? WHERE recipe_id = ?',
+    [$photo_path, $recipe_id]
+  );
+}

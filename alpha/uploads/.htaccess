@@ -1,0 +1,12 @@
+# Uploaded recipe photos.
+# Written with help from Claude (AI). See README, "AI use".
+#
+# Nothing in this folder may run as code. Uploads are always saved as
+# .jpg, .png or .webp with random names, and this file is a second lock:
+# if a script ever ended up here, Apache refuses to serve or run it.
+<FilesMatch "\.(?i:php[0-9]*|phtml|phar|pht|pl|py|cgi|sh|shtml|htaccess)$">
+  Require all denied
+</FilesMatch>
+
+# Don't list the folder's files.
+Options -Indexes
