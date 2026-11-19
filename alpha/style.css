@@ -566,7 +566,8 @@ body.theme-light .field-error {
   margin-top: 2.5rem;
 }
 
-.recipe-form .form-actions .back-link {
+.recipe-form .form-actions .back-link,
+.photo-form .form-actions .back-link {
   margin-top: 2.5rem;
 }
 
@@ -672,5 +673,47 @@ body.theme-light .field-error {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* Recipe photo upload (admin/photo.php) */
+.photo-current {
+  max-width: 28rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.photo-current img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.field-help {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
   color: var(--muted);
 }

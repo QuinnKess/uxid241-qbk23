@@ -15,6 +15,7 @@ require_login('../login.php');
 
 require __DIR__ . '/../../includes/recipe_queries.php';
 require __DIR__ . '/../../includes/recipe_writes.php';
+require __DIR__ . '/../../includes/uploads.php';
 
 // Which recipe, from the link. Must be a whole number of 1 or more.
 $recipe_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, [
@@ -38,6 +39,8 @@ try {
     }
 
     delete_recipe($db, $recipe_id);
+    // Also remove its uploaded photo file, if it had one.
+    delete_uploaded_photo($recipe['main_image']);
     set_flash('Deleted "' . $recipe['title'] . '".');
 
     header('Location: index.php');

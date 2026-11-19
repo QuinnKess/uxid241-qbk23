@@ -80,6 +80,7 @@ require __DIR__ . '/../../templates/header.php';
             <td><?= e((string) $recipe['servings']) ?></td>
             <td class="admin-actions">
               <a href="<?= e(page_link('edit.php', ['id' => (int) $recipe['recipe_id']])) ?>">Edit</a>
+              <a href="<?= e(page_link('photo.php', ['id' => (int) $recipe['recipe_id']])) ?>">Photo</a>
               <a class="danger-link" href="<?= e(page_link('delete.php', ['id' => (int) $recipe['recipe_id']])) ?>">Delete</a>
             </td>
           </tr>

@@ -98,6 +98,7 @@ require __DIR__ . '/../../templates/header.php';
     <p class="empty-state">That recipe doesn't exist. <a href="index.php">Back to recipe admin</a>.</p>
   <?php else: ?>
     <h1>Edit recipe</h1>
+    <p><a class="back-link" href="<?= e(page_link('photo.php', ['id' => $recipe_id])) ?>">Change the recipe photo</a></p>
     <?php require __DIR__ . '/../../templates/recipe_form.php'; ?>
   <?php endif; ?>
 
