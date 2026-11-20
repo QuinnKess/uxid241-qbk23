@@ -84,6 +84,7 @@ Config, logic and markup are kept separate:
 
 ## Data access and security
 
+- **PHP 8.2 or newer** has `mysqli_execute_query()` built in. For servers on an older PHP 8 (such as Drexel's digm server, where this project is also hosted), `includes/db.php` defines a fallback with the same name that does the same job with `mysqli_prepare()`, bound parameters and `mysqli_stmt_execute()`. On PHP 8.2+ the fallback is skipped.
 - **Every value from the visitor reaches SQL through a `?` placeholder with `mysqli_execute_query`:** the search words, the category id, the recipe id, and every field of the add and edit forms. No variable is ever pasted into a SQL string. Only queries with no variables at all (the category list) use `mysqli_query`.
 - **Search and filter** use one function, `find_recipes()`. It builds its `WHERE` clause from fixed pieces of SQL and adds each value to the parameter array in the same order as its `?`. `%` and `_` in search words are escaped so they don't act as wildcards.
 - **Input is validated first:** ids must be whole numbers of 1 or more (`filter_input` with `FILTER_VALIDATE_INT`); search text must be a string, is trimmed and is capped at 100 characters. Invalid input shows all recipes, or "Recipe not found".

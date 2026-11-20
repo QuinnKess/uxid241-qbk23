@@ -7,6 +7,7 @@ config.php
 # Local database exports from phpMyAdmin (database/schema.sql is the real one)
 idm232_cookbook*.sql
 
-# Photos uploaded through the admin (keep the folder's .htaccess)
+# Photos uploaded through the admin (keep the folder's .htaccess and index.html)
 alpha/uploads/*
 !alpha/uploads/.htaccess
+!alpha/uploads/index.html
