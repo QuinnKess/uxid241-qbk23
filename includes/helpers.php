@@ -4,6 +4,9 @@ declare(strict_types=1);
 // Small helpers shared by every page.
 // Written with help from Claude (AI). See README, "AI use".
 
+// The cookbook's name, shown in the header, footer and browser tab.
+const SITE_NAME = 'Kessler Kitchen';
+
 // Escape a value before printing it into HTML.
 function e(string $value): string {
   return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

@@ -52,7 +52,6 @@ $page_title = $recipe !== null ? $recipe['title'] : 'Recipe not found';
 $current_page = 'recipes';
 $page_params = ['id' => is_int($recipe_id) ? $recipe_id : null];
 $main_class = 'wide';
-$footer_label = 'Week 5 — Recipe detail';
 
 require __DIR__ . '/../templates/header.php';
 

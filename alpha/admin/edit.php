@@ -80,7 +80,6 @@ $page_title = $recipe !== null ? 'Edit ' . $recipe['title'] : 'Recipe not found'
 $current_page = 'admin';
 $base_path = '../';
 $page_params = ['id' => is_int($recipe_id) ? $recipe_id : null];
-$footer_label = 'Week 7 — Beta';
 $submit_label = 'Save changes';
 $cancel_url = 'index.php';
 

@@ -60,7 +60,6 @@ $page_title = $recipe !== null ? 'Delete ' . $recipe['title'] : 'Recipe not foun
 $current_page = 'admin';
 $base_path = '../';
 $page_params = ['id' => is_int($recipe_id) ? $recipe_id : null];
-$footer_label = 'Week 7 — Beta';
 
 require __DIR__ . '/../../templates/header.php';
 

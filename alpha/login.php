@@ -66,7 +66,6 @@ $logged_out = isset($_GET['logged_out']);
 
 $page_title = 'Log in';
 $current_page = 'login';
-$footer_label = 'Week 6 — Sessions and authentication';
 
 require __DIR__ . '/../templates/header.php';
 

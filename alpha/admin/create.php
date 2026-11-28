@@ -61,7 +61,6 @@ try {
 $page_title = 'Add a recipe';
 $current_page = 'admin';
 $base_path = '../';
-$footer_label = 'Week 7 — Beta';
 $submit_label = 'Add recipe';
 $cancel_url = 'index.php';
 

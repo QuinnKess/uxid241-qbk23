@@ -36,7 +36,6 @@ $page_title = 'Admin';
 $current_page = 'admin';
 $base_path = '../';
 $main_class = 'wide';
-$footer_label = 'Week 7 — Beta';
 
 require __DIR__ . '/../../templates/header.php';
 

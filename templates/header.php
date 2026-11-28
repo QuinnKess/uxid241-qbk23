@@ -6,7 +6,7 @@ declare(strict_types=1);
 //
 // Each page sets these before including this file:
 //   $page_title   text for the browser tab
-//   $current_page 'form', 'recipes', 'login' or 'admin', to highlight the nav link
+//   $current_page 'home', 'recipes', 'login' or 'admin', to highlight the nav link
 //   $page_params  the page's own query values, kept when switching theme
 //   $main_class   'wide' for the grid pages, '' for narrow pages
 //   $base_path    '' for pages in alpha/, '../' for pages in alpha/admin/
@@ -29,7 +29,7 @@ $css_version = (string) filemtime($css_file);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title><?= e($page_title) ?> | IDM 232</title>
+  <title><?= e($page_title) ?> | <?= e(SITE_NAME) ?></title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,9 +41,8 @@ $css_version = (string) filemtime($css_file);
 <body class="theme-<?= e($theme) ?>">
 
 <header class="site-header">
-  <span>IDM 232 &middot; Quinn Kessler</span>
-  <nav class="site-nav">
-    <a href="<?= e($base_path) ?>index.php"<?= $current_page === 'form' ? ' aria-current="page"' : '' ?>>Form</a>
+  <a class="brand" href="<?= e($base_path) ?>index.php"<?= $current_page === 'home' ? ' aria-current="page"' : '' ?>><?= e(SITE_NAME) ?></a>
+  <nav class="site-nav" aria-label="Main">
     <a href="<?= e($base_path) ?>recipes.php"<?= $current_page === 'recipes' ? ' aria-current="page"' : '' ?>>Recipes</a>
     <?php if ($is_logged_in): ?>
       <a href="<?= e($base_path) ?>admin/index.php"<?= $current_page === 'admin' ? ' aria-current="page"' : '' ?>>Admin</a>

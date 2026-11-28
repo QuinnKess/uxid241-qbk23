@@ -65,14 +65,13 @@ $page_title = 'Recipes';
 $current_page = 'recipes';
 $page_params = ['q' => $search, 'category' => $selected_id];
 $main_class = 'wide';
-$footer_label = 'Week 5 — Recipe library';
 
 require __DIR__ . '/../templates/header.php';
 
 ?>
 
   <p class="eyebrow">[ Recipe library ]</p>
-  <h1>Recipes from the Database</h1>
+  <h1>All recipes</h1>
 
   <form class="search-form" action="recipes.php" method="get" role="search">
     <label for="q" class="visually-hidden">Search recipes</label>
@@ -120,26 +119,10 @@ require __DIR__ . '/../templates/header.php';
     </p>
   <?php endif; ?>
 
+  <?php $heading_tag = 'h2'; ?>
   <ul class="recipe-grid">
     <?php foreach ($recipes as $recipe): ?>
-      <li class="recipe-card">
-        <a class="recipe-link" href="<?= e(page_link('recipe.php', ['id' => (int) $recipe['recipe_id']])) ?>">
-          <?php if ($recipe['main_image'] !== ''): ?>
-            <img
-              src="<?= e($recipe['main_image']) ?>"
-              alt="<?= e($recipe['title']) ?>"
-              loading="lazy"
-            >
-          <?php else: ?>
-            <div class="photo-placeholder" aria-hidden="true">No photo yet</div>
-          <?php endif; ?>
-          <p class="recipe-meta">
-            <?= e($recipe['category']) ?> &middot; Serves <?= e((string) $recipe['servings']) ?>
-          </p>
-          <h2><?= e($recipe['title']) ?></h2>
-          <p class="recipe-subtitle"><?= e($recipe['subtitle']) ?></p>
-        </a>
-      </li>
+      <?php require __DIR__ . '/../templates/recipe_card.php'; ?>
     <?php endforeach; ?>
   </ul>
 

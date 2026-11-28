@@ -55,14 +55,33 @@ function find_recipes(mysqli $db, string $search = '', ?int $category_id = null)
 
 // Every category with how many recipes it has, sorted by name.
 // LEFT JOIN keeps a category even if it has no recipes yet (count 0).
+// cover_image is one of the category's recipe photos (NULL if it has none),
+// used for the category tiles on the home page.
 // No user input, so mysqli_query is fine here.
 function categories_with_counts(mysqli $db): array {
   $sql = 'SELECT categories.category_id, categories.name,
-                 COUNT(recipes.recipe_id) AS recipe_count
+                 COUNT(recipes.recipe_id) AS recipe_count,
+                 MIN(NULLIF(recipes.main_image, \'\')) AS cover_image
           FROM categories
           LEFT JOIN recipes ON recipes.category_id = categories.category_id
           GROUP BY categories.category_id, categories.name
           ORDER BY categories.name';
+
+  $result = mysqli_query($db, $sql);
+  return mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
+
+// A few recipes with photos, picked at random each time, for the home page.
+// No user input, so mysqli_query is fine here.
+function featured_recipes(mysqli $db): array {
+  $sql = 'SELECT recipes.recipe_id, recipes.title, recipes.subtitle,
+                 recipes.servings, recipes.main_image,
+                 categories.name AS category
+          FROM recipes
+          INNER JOIN categories ON recipes.category_id = categories.category_id
+          WHERE recipes.main_image <> \'\'
+          ORDER BY RAND()
+          LIMIT 5';
 
   $result = mysqli_query($db, $sql);
   return mysqli_fetch_all($result, MYSQLI_ASSOC);

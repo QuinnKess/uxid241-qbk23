@@ -82,7 +82,6 @@ $page_title = $recipe !== null ? 'Photo for ' . $recipe['title'] : 'Recipe not f
 $current_page = 'admin';
 $base_path = '../';
 $page_params = ['id' => is_int($recipe_id) ? $recipe_id : null];
-$footer_label = 'Week 8 — File uploads';
 
 require __DIR__ . '/../../templates/header.php';
 
