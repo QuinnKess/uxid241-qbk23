@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 <footer class="site-footer">
   <span>&copy; <?= e(date('Y')) ?> <?= e(SITE_NAME) ?></span>
-  <span>Quinn Kessler &middot; IDM 232 &middot; Drexel University</span>
+  <span>Quinn Kessler &middot; UXID241 &middot; Drexel University</span>
 </footer>
 
 </body>
